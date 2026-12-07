@@ -620,6 +620,20 @@ em {
     
     .page-wrapper {
         padding: 0 1.5rem;
+        margin-top: 40px;
+        gap: 1.5rem;
+    }
+
+    .sidebar {
+        padding: 0;
+    }
+
+    .content-wrapper {
+        padding-left: 0;
+    }
+
+    #about p {
+        text-align: left;
     }
 
     .nav-name {
