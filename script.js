@@ -362,10 +362,13 @@ const videoCloseBtn = document.querySelector('.video-modal-close');
 document.addEventListener('click', (e) => {
     if (e.target.classList.contains('video-link')) {
         e.preventDefault();
-        const videoId = e.target.getAttribute('data-video');
+        const watchUrl = new URL(e.target.getAttribute('href'), 'https://www.youtube.com/');
+        const videoId = e.target.dataset.video || watchUrl.searchParams.get('v');
         if (videoId) {
-            // Use YouTube embed URL with autoplay
-            videoPlayer.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+            const embedUrl = new URL(`https://www.youtube.com/embed/${videoId}?autoplay=1`);
+            const playlist = watchUrl.searchParams.get('list');
+            if (playlist) embedUrl.searchParams.set('list', playlist);
+            videoPlayer.src = embedUrl.href;
             videoModal.style.display = 'block';
             document.body.style.overflow = 'hidden'; // Prevent background scrolling
         }
